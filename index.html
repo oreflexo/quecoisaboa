@@ -313,3 +313,66 @@
     </main>
   </body>
 </html>
+<!-- Google Analytics (G-ZTE7YZG4Y5), carregado só após aceite de cookies -->
+<style>
+  .qcb-cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:560px;margin:0 auto;padding:16px 18px;border:1px solid #f0e2cf;border-radius:16px;background:#fffaf0;color:#2e1a12;box-shadow:0 12px 32px rgba(90,45,0,.18);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-family:"Nunito",system-ui,sans-serif}
+  .qcb-cookie-banner[hidden]{display:none}
+  .qcb-cookie-banner p{margin:0;font-size:.92rem;line-height:1.45;flex:1 1 260px}
+  .qcb-cookie-acoes{display:flex;gap:8px}
+  .qcb-cookie-acoes button{font:inherit;font-weight:700;border-radius:999px;padding:9px 18px;cursor:pointer}
+  .qcb-cookie-aceitar{border:1px solid transparent;background:linear-gradient(135deg,#f5a800,#ff7a3d);color:#fff}
+  .qcb-cookie-recusar{border:1px solid #f0e2cf;background:transparent;color:#6b5648}
+  @media (prefers-color-scheme:dark){.qcb-cookie-banner{background:#241a13;color:#fdf3e3;border-color:#3d2d20}.qcb-cookie-recusar{border-color:#3d2d20;color:#d8c3ae}}
+</style>
+<div id="qcb-aviso-cookies" class="qcb-cookie-banner" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies de medição (Google Analytics) para entender as visitas ao site. Você aceita?</p>
+  <div class="qcb-cookie-acoes">
+    <button type="button" id="qcb-cookies-aceitar" class="qcb-cookie-aceitar">Aceitar</button>
+    <button type="button" id="qcb-cookies-recusar" class="qcb-cookie-recusar">Recusar</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var CHAVE = "qcb-cookies-analytics";
+    function carregarAnalytics() {
+      if (window.__qcbAnalytics) return;
+      window.__qcbAnalytics = true;
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=G-ZTE7YZG4Y5";
+      document.head.appendChild(script);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-ZTE7YZG4Y5");
+    }
+    function registrarEvento(nome) {
+      if (window.gtag) window.gtag("event", nome, { transport_type: "beacon" });
+    }
+    document.querySelectorAll('a[href*="instagram.com"]').forEach(function (link) {
+      link.addEventListener("click", function () { registrarEvento("clique_instagram"); });
+    });
+    document.querySelectorAll('a[href*="facebook.com"]').forEach(function (link) {
+      link.addEventListener("click", function () { registrarEvento("clique_facebook"); });
+    });
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+      link.addEventListener("click", function () { registrarEvento("clique_email"); });
+    });
+    var escolha = null;
+    try { escolha = window.localStorage.getItem(CHAVE); } catch (erro) {}
+    if (escolha === "aceito") { carregarAnalytics(); return; }
+    if (escolha === "recusado") return;
+    var aviso = document.getElementById("qcb-aviso-cookies");
+    if (!aviso) return;
+    aviso.hidden = false;
+    document.getElementById("qcb-cookies-aceitar").addEventListener("click", function () {
+      try { window.localStorage.setItem(CHAVE, "aceito"); } catch (erro) {}
+      aviso.hidden = true;
+      carregarAnalytics();
+    });
+    document.getElementById("qcb-cookies-recusar").addEventListener("click", function () {
+      try { window.localStorage.setItem(CHAVE, "recusado"); } catch (erro) {}
+      aviso.hidden = true;
+    });
+  })();
+</script>
