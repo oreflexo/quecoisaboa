@@ -154,105 +154,66 @@
         font-weight: 800;
       }
 
+      .site-footer {
+        margin-top: 42px;
+        padding-top: 18px;
+        border-top: 1px solid color-mix(in srgb, var(--ink-soft) 18%, transparent);
+      }
+
       .links {
         display: flex;
-        flex-direction: column;
-        gap: 14px;
-        width: 100%;
-        max-width: 380px;
-        margin-top: 38px;
-      }
-
-      .btn {
-        display: flex;
         align-items: center;
-        gap: 16px;
-        min-height: 68px;
-        padding: 14px 22px;
-        border-radius: 999px;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .icon-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        color: var(--ink-soft);
         text-decoration: none;
-        text-align: left;
-        transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
-      }
-
-      .btn svg {
-        flex: 0 0 auto;
-        width: 30px;
-        height: 30px;
-      }
-
-      .btn .label {
-        display: block;
-        font-family: "Fredoka", "Nunito", system-ui, sans-serif;
-        font-size: 1.22rem;
-        font-weight: 600;
-        line-height: 1.15;
-      }
-
-      .btn .handle {
-        display: block;
-        margin-top: 2px;
-        font-size: 0.94rem;
-        font-weight: 700;
         opacity: 0.78;
-        overflow-wrap: anywhere;
+        transition: opacity 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease;
       }
 
-      .btn .arrow {
-        margin-left: auto;
-        flex: 0 0 auto;
-        font-size: 1.3rem;
-        font-weight: 800;
-        line-height: 1;
+      .icon-link svg {
+        width: 22px;
+        height: 22px;
       }
 
-      .btn-instagram {
-        background: var(--btn-bg);
-        color: var(--btn-ink);
-        box-shadow: 0 12px 28px rgba(74, 30, 15, 0.22);
+      .icon-link:hover,
+      .icon-link:focus-visible {
+        color: var(--ink);
+        background: color-mix(in srgb, var(--yellow) 18%, transparent);
+        opacity: 1;
+        transform: translateY(-1px);
       }
 
-      .btn-facebook {
-        background: var(--btn-alt-bg);
-        color: var(--btn-alt-ink);
-        border: 2px solid var(--btn-alt-border);
-      }
-
-      .btn:hover { transform: translateY(-2px); }
-      .btn:active { transform: translateY(0); }
-      .btn:focus-visible {
+      .icon-link:focus-visible {
         outline: 3px solid var(--orange);
         outline-offset: 3px;
       }
 
-      .email {
-        margin-top: 30px;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        min-height: 44px;
-        padding: 8px 14px;
-        border-radius: 999px;
-        color: var(--ink-soft);
-        font-size: 1rem;
-        font-weight: 700;
-        text-decoration: none;
-        overflow-wrap: anywhere;
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
-
-      .email svg {
-        width: 20px;
-        height: 20px;
-        flex: 0 0 auto;
-        color: var(--yellow-deep);
-      }
-
-      .email:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-      .email:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
       @media (prefers-reduced-motion: reduce) {
-        .btn { transition: none; }
-        .btn:hover { transform: none; }
+        .icon-link { transition: none; }
+        .icon-link:hover { transform: none; }
       }
 
       @media (min-width: 720px) {
@@ -277,39 +238,33 @@
         Por aqui, compartilhamos os pequenos e grandes momentos que nos fazem sentir assim.
       </p>
 
-      <nav class="links" aria-label="Instagram e Facebook do Que Coisa Boa">
-        <a class="btn btn-instagram" href="https://www.instagram.com/quecoisaboa" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-            <circle cx="12" cy="12" r="4.2" />
-            <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
-          </svg>
-          <span>
-            <span class="label">Instagram</span>
-            <span class="handle">@quecoisaboa</span>
-          </span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
+      <footer class="site-footer">
+        <nav class="links" aria-label="Instagram, Facebook e e-mail do Que Coisa Boa">
+          <a class="icon-link" href="https://www.instagram.com/quecoisaboa" target="_blank" rel="noopener noreferrer" aria-label="Instagram @quecoisaboa" title="Instagram @quecoisaboa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="sr-only">Instagram @quecoisaboa</span>
+          </a>
 
-        <a class="btn btn-facebook" href="https://www.facebook.com/quecoisaboadeverdade" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-            <path d="M14.2 21.5v-7.4h2.5l.37-2.9h-2.87V9.35c0-.84.23-1.41 1.44-1.41h1.53V5.35c-.27-.04-1.18-.12-2.24-.12-2.21 0-3.73 1.35-3.73 3.83v2.14H8.7v2.9h2.5v7.4h3Z" />
-          </svg>
-          <span>
-            <span class="label">Facebook</span>
-            <span class="handle">quecoisaboadeverdade</span>
-          </span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </nav>
+          <a class="icon-link" href="https://www.facebook.com/quecoisaboadeverdade" target="_blank" rel="noopener noreferrer" aria-label="Facebook quecoisaboadeverdade" title="Facebook quecoisaboadeverdade">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M14.2 21.5v-7.4h2.5l.37-2.9h-2.87V9.35c0-.84.23-1.41 1.44-1.41h1.53V5.35c-.27-.04-1.18-.12-2.24-.12-2.21 0-3.73 1.35-3.73 3.83v2.14H8.7v2.9h2.5v7.4h3Z" />
+            </svg>
+            <span class="sr-only">Facebook quecoisaboadeverdade</span>
+          </a>
 
-      <a class="email" href="mailto:contato@quecoisaboa.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
-          <path d="m3.5 7 8.5 6 8.5-6" />
-        </svg>
-        contato@quecoisaboa.com
-      </a>
+          <a class="icon-link" href="mailto:contato@quecoisaboa.com" aria-label="E-mail contato@quecoisaboa.com" title="E-mail contato@quecoisaboa.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+              <path d="m3.5 7 8.5 6 8.5-6" />
+            </svg>
+            <span class="sr-only">E-mail contato@quecoisaboa.com</span>
+          </a>
+        </nav>
+      </footer>
     </main>
   </body>
 </html>
