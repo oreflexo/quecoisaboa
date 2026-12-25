@@ -24,7 +24,7 @@ main{max-width:1100px;margin:0 auto;padding:10px 16px 50px;display:grid;grid-tem
 .zoom img{display:block;width:100%;height:auto}
 figcaption{padding:14px 16px 16px}.frase{margin:0;font-weight:700;line-height:1.45}
 .meta{margin:8px 0 0;font-size:.88rem;color:var(--brown-soft)}.meta a,.share{color:var(--orange);font-weight:800}.share{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}#modal .share-modal{position:absolute;bottom:18px;top:auto;right:auto;left:50%;transform:translateX(-50%);background:#25d366;color:#fff;white-space:nowrap}
-footer{text-align:center;padding:0 20px 46px;color:var(--brown-soft)}footer a{color:var(--orange);font-weight:800}
+footer{text-align:center;padding:0 20px 46px;color:var(--brown-soft)}footer a{color:var(--orange);font-weight:800}footer .credito{display:block;margin-top:10px}footer .credito a{color:inherit;text-decoration:none}footer .credito .rau{color:var(--orange)}
 #modal{position:fixed;inset:0;background:rgba(43,20,9,.92);display:none;align-items:center;justify-content:center;z-index:30;padding:18px}
 #modal.aberto{display:flex}#modal img{max-width:min(92vw,560px);max-height:88vh;border-radius:14px}
 #modal button{position:absolute;top:14px;right:14px;font-size:1.4rem;border:0;border-radius:999px;padding:8px 16px;background:var(--yellow);color:var(--brown);font-weight:800;cursor:pointer}
@@ -330,7 +330,7 @@ footer{text-align:center;padding:0 20px 46px;color:var(--brown-soft)}footer a{co
 <figcaption><p class="frase">Que coisa boa é um café passado na hora</p>
 <p class="meta"><time datetime="2026-12-07">07/12/2026</time> · <button type="button" class="share" data-texto="Que coisa boa é um café passado na hora">Compartilhar no WhatsApp</button></p></figcaption></figure>
 </main>
-<footer>Que Coisa Boa! · <a href="mailto:contato@quecoisaboa.com">contato@quecoisaboa.com</a></footer>
+<footer>Que Coisa Boa! · <a href="mailto:contato@quecoisaboa.com">contato@quecoisaboa.com</a><span class="credito">Criado por <a href="https://www.berau.com.br" target="_blank" rel="noopener">Be[<span class="rau">rau.</span>]</a></span></footer>
 <div id="modal" role="dialog" aria-label="Frase ampliada"><button type="button" id="fechar">Fechar</button><img alt=""><button type="button" id="compartilhar-modal" class="share-modal">Compartilhar no WhatsApp</button></div>
 <script>
 var modal=document.getElementById('modal'),mimg=modal.querySelector('img'),atual=null;
